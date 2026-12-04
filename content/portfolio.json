@@ -1,15 +1,5 @@
 {
-    "items":
-    [
-        {
-            "name":"Orthopedie Lennik",
-            "url":"https://orthopedielennik.com",
-            "image":"/images/uploads/ortholennik.png"
-        },   
-        {
-            "name":"Mars",
-            "url":"https://marsfans.net",
-            "image":"/images/uploads/marsfans.png"
-        }
-    ]
+  "title": "Portfolio",
+  "intro": "Een selectie van websites die ik heb gebouwd. Klik op een project om het live te bekijken.",
+  "items": []
 }

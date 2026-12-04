@@ -1,6 +1,6 @@
 {
-    "title":"Contact – Gust's Web Design",
-    "description":"Contacteer Gust's Web Design voor een offerte of vraag.",
-    "heading":"Contact",
-    "intro":"Vertel kort wat je nodig hebt, dan antwoorden we zo snel mogelijk."
+  "heading": "Contact",
+  "intro": "Vertel kort wat je nodig hebt. Je krijgt meestal binnen één werkdag antwoord.",
+  "responseTime": "Binnen 1 werkdag",
+  "recipient": "info@gustwebdesign.be"
 }

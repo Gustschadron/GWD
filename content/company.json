@@ -1,14 +1,11 @@
 {
-    "name":"Gust's Web Design",
-    "legalForm":"Student-zelfstandige (natuurlijke persoon)",
-    "kbo":"1043.494.227",
-    "vat":"BE1043494227",
-    "address":"Frans van der Steenstraat 13O, België",
-    "email":"info@gustwebdesign.be",
-    "phone":"+32 499 30 83 91",
-    "hours":"Altijd bereikbaar – online dienst",
-    "domain":"https://gustwebdesign.be",
-    "privacyContact":"Gust Schadron, info@gustwebdesign.be",
-    "colorPrimary":"#1d1f23",
-    "colorAccent":"#f26b1d"
+  "name": "Gust's Web Design",
+  "tagline": "Websites op maat uit Lennik",
+  "owner": "Gust",
+  "status": "Student-zelfstandige",
+  "city": "Lennik, Vlaams-Brabant",
+  "email": "info@gustwebdesign.be",
+  "kvk": "",
+  "btw": "",
+  "url": "https://gustwebdesign.be"
 }

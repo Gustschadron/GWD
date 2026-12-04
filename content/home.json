@@ -1,21 +1,22 @@
 {
-    "title":"Gust's Web Design – professionele websites voor iedereen!",
-    "description":"Professionele, snelle websites en onderhoud. Gust's Web Design, België.",
-    "heroTitle":"Een professionele website voor jouw start",
-    "heroText":"Wij bouwen en onderhouden snelle, verzorgde websites voor ondernemers.",
-    "cta":"Neem contact op",
-    "servicesTitle":"Diensten",
-    "services":
-    [
-        {
-            "title":"Websiteverkoop",
-            "text":"Een website op maat, klaar voor gebruik en zelf aanpasbaar via een eenvoudig beheerpaneel."
-        },
-        {
-            "title":"Onderhoud",
-            "text":"Wij houden je website up-to-date en online, zodat jij je op je bedrijf kan richten."
-        }
-    ],
-    "portfolioTitle":"Recent werk",
-    "portfolioIntro":"Een kleine selectie van websites die we voor andere klanten maakten."
+  "heroTitle": "Websites die kloppen, getekend tot op de millimeter.",
+  "heroText": "Ik ben Gust, student-zelfstandige webdesigner uit Lennik. Ik bouw snelle, veilige websites voor lokale zaken en starters, van eerste schets tot live.",
+  "servicesTitle": "Wat ik voor je doe",
+  "services": [
+    { "title": "Website op maat", "text": "Een eigen ontwerp, geen standaardsjabloon. Snel op elk toestel en vindbaar in Google." },
+    { "title": "Herontwerp", "text": "Is je huidige site verouderd of traag? Ik geef ze een frisse look en een solide basis." },
+    { "title": "Onderhoud en hulp", "text": "Aanpassingen, updates en beveiliging. Je hebt één aanspreekpunt, rechtstreeks bij mij." }
+  ],
+  "stepsTitle": "Zo werk ik",
+  "steps": [
+    { "title": "Kennismaking", "text": "We bespreken je zaak, doelgroep en budget. Gratis en vrijblijvend." },
+    { "title": "Plan en schets", "text": "Je krijgt een voorstel met structuur, stijl en prijs." },
+    { "title": "Bouwen", "text": "Je volgt de vooruitgang en geeft feedback voor het live gaat." },
+    { "title": "Live en opvolging", "text": "Ik zet de site online en blijf bereikbaar voor vragen." }
+  ],
+  "aboutTitle": "Wie zit er achter?",
+  "aboutText": "Ik ben Gust, student informatica en zaakvoerder van Gust's Web Design in Lennik. Als student-zelfstandige combineer ik technische kennis met de persoonlijke aanpak van een kleine zaak.\n\nGeen tussenpersonen of ingewikkeld jargon, gewoon een duidelijke afspraak en een site waar je trots op bent.",
+  "photo": "/images/foto.jpg",
+  "ctaTitle": "Klaar om je website te laten tekenen?",
+  "ctaText": "Stuur me een berichtje en ik kom binnen één werkdag bij je terug."
 }

@@ -1,13 +1,21 @@
-(function(){var K='gwd-consent',b=document.getElementById('cb');
-function set(v){try{localStorage.setItem(K,v)}catch(e){}b.hidden=true}
-function get(){try{return localStorage.getItem(K)}catch(e){return null}}
-if(!get())b.hidden=false;
-document.getElementById('cb-yes').onclick=function(){set('all')};
-document.getElementById('cb-no').onclick=function(){set('necessary')};
-document.querySelectorAll('.cookie-settings').forEach(function(a){a.onclick=function(e){e.preventDefault();try{localStorage.removeItem(K)}catch(x){}b.hidden=false;document.getElementById('cb-no').focus()}});
-var f=document.getElementById('cf');if(f)f.onsubmit=function(e){e.preventDefault();if(f.website.value)return;
-location.href='mailto:'+f.dataset.to+'?subject='+encodeURIComponent('Contact via website: '+f.name.value)+'&body='+encodeURIComponent(f.message.value+'\n\n'+f.name.value+' ('+f.email.value+')')}})();
-(function(){var els=document.querySelectorAll('.reveal');
-if(!('IntersectionObserver' in window)){els.forEach(function(x){x.classList.add('in')});return}
-var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
-els.forEach(function(x){io.observe(x)})})();
+(()=>{"use strict";
+const $=s=>document.querySelector(s),rm=matchMedia("(prefers-reduced-motion:reduce)").matches,R=document.documentElement;
+const top=$(".top"),nav=$("#nav"),mt=$(".mt");
+const sc=()=>{const h=R.scrollHeight-innerHeight;R.style.setProperty("--p",h>0?scrollY/h:0);top.classList.toggle("sm",scrollY>40)};
+addEventListener("scroll",sc,{passive:true});sc();
+mt.addEventListener("click",()=>mt.setAttribute("aria-expanded",nav.classList.toggle("open")));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+if(!rm)addEventListener("pointermove",e=>{R.style.setProperty("--mx",(e.clientX/innerWidth-.5).toFixed(3));R.style.setProperty("--my",(e.clientY/innerHeight-.5).toFixed(3))},{passive:true});
+const img=$(".ph img");if(img){const f=()=>img.parentElement.classList.add("no");img.complete&&!img.naturalWidth?f():img.addEventListener("error",f)}
+$("#yr")&&($("#yr").textContent=new Date().getFullYear());
+const form=$("#cf");if(!form)return;
+const st=$("#st"),tk=form.elements.token,say=(m,c)=>{st.textContent=m;st.className=c||""};
+const getTok=()=>fetch("/api/contact-token",{credentials:"same-origin"}).then(r=>r.json()).then(j=>{tk.value=j.token}).catch(()=>{});
+getTok();
+form.addEventListener("submit",async e=>{e.preventDefault();if(!form.checkValidity())return form.reportValidity();
+const b=form.querySelector("button");b.disabled=true;say("Bezig met verzenden…");
+try{const r=await fetch("/api/contact",{method:"POST",body:new FormData(form),credentials:"same-origin"});const j=await r.json();
+if(r.ok){say(j.msg,"ok");form.reset();getTok()}else say(j.msg||"Verzenden mislukt.","er")}
+catch{say("Geen verbinding. Probeer het later opnieuw of mail rechtstreeks.","er")}
+b.disabled=false})})();

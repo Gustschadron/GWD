@@ -1,63 +1,85 @@
 backend:
   name: github
-  repo: gustschadron/GWD   # aanpassen per klant
+  repo: Gustschadron/GWD
   branch: main
-  base_url: https://sveltia-cms-auth.gustscd.workers.dev   # eigen OAuth-proxy, zie README
-publish_mode: editorial_workflow
-media_folder: static/images/uploads
-public_folder: /images/uploads
+  base_url: https://sveltia-cms-auth.gustscd.workers.dev  # moet het domein zijn waar /api/auth draait
+  auth_endpoint: api/auth
+site_url: https://gustwebdesign.be
+locale: nl
+publish_mode: simple
+media_folder: static/images
+public_folder: /images
 collections:
+  - name: portfolio
+    label: Portfolio
+    files:
+      - name: portfolio
+        label: Mijn gemaakte websites
+        file: content/portfolio.json
+        fields:
+          - { label: Titel van de pagina, name: title, widget: string }
+          - { label: Inleiding, name: intro, widget: text }
+          - label: Websites
+            name: items
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Naam, name: title, widget: string }
+              - { label: Beschrijving, name: description, widget: text }
+              - { label: "Link (begint met https://)", name: url, widget: string, required: false, pattern: ['^https://\S+$', "Moet met https:// beginnen"] }
+              - { label: Schermafbeelding, name: image, widget: image, required: false }
   - name: instellingen
     label: Instellingen
     files:
-      - name: company
-        label: Bedrijfsgegevens (voedt ook de juridische pagina's)
-        file: content/company.json
-        fields:
-          - {name: name, label: Bedrijfsnaam, widget: string}
-          - {name: legalForm, label: Rechtsvorm, widget: string}
-          - {name: kbo, label: Ondernemingsnummer, widget: string, required: false}
-          - {name: vat, label: BTW-nummer, widget: string, required: false}
-          - {name: address, label: Zetel, widget: string}
-          - {name: email, label: E-mail, widget: string}
-          - {name: phone, label: Telefoon, widget: string}
-          - {name: hours, label: Openingsuren, widget: string}
-          - {name: domain, label: Domein (https://...), widget: string}
-          - {name: privacyContact, label: Privacycontact, widget: string}
-          - {name: colorPrimary, label: Hoofdkleur, widget: color}
-          - {name: colorAccent, label: Accentkleur, widget: color}
-  - name: paginas
-    label: Pagina's
-    files:
-      - name: home
-        label: Home
-        file: content/home.json
-        fields:
-          - {name: title, label: SEO-titel, widget: string}
-          - {name: description, label: SEO-beschrijving, widget: text}
-          - {name: heroTitle, label: Kop, widget: string}
-          - {name: heroText, label: Intro, widget: text}
-          - {name: cta, label: Knoptekst, widget: string}
-          - {name: servicesTitle, label: Titel diensten, widget: string}
-          - name: services
-            label: Diensten
-            widget: list
-            fields: [{name: title, label: Titel, widget: string}, {name: text, label: Tekst, widget: text}]
-          - {name: portfolioTitle, label: Titel portfolio, widget: string}
-          - {name: portfolioIntro, label: Intro portfolio, widget: text}
       - name: contact
-        label: Contact
+        label: Contact en offertes
         file: content/contact.json
         fields:
-          - {name: title, label: SEO-titel, widget: string}
-          - {name: description, label: SEO-beschrijving, widget: text}
-          - {name: heading, label: Kop, widget: string}
-          - {name: intro, label: Intro, widget: text}
-      - name: portfolio
-        label: Portfolio
-        file: content/portfolio.json
+          - { label: Titel, name: heading, widget: string }
+          - { label: Inleiding, name: intro, widget: text }
+          - { label: Reactietijd, name: responseTime, widget: string }
+          - { label: "E-mailadres waar offertes naartoe gaan", name: recipient, widget: string, pattern: ['^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$', "Geen geldig e-mailadres"] }
+      - name: company
+        label: Bedrijfsgegevens
+        file: content/company.json
         fields:
-          - name: items
-            label: Websites
+          - { label: Bedrijfsnaam, name: name, widget: string }
+          - { label: Slogan, name: tagline, widget: string }
+          - { label: Naam zaakvoerder, name: owner, widget: string }
+          - { label: Status, name: status, widget: string }
+          - { label: Plaats, name: city, widget: string }
+          - { label: "Zichtbaar e-mailadres", name: email, widget: string }
+          - { label: Ondernemingsnummer, name: kvk, widget: string, required: false }
+          - { label: BTW-nummer, name: btw, widget: string, required: false }
+          - { label: Website-adres, name: url, widget: string }
+  - name: paginas
+    label: Homepage
+    files:
+      - name: home
+        label: Homepage-teksten en foto
+        file: content/home.json
+        fields:
+          - { label: Hoofdtitel, name: heroTitle, widget: string }
+          - { label: Ondertitel, name: heroText, widget: text }
+          - { label: Titel diensten, name: servicesTitle, widget: string }
+          - label: Diensten
+            name: services
             widget: list
-            fields: [{name: name, label: Naam, widget: string}, {name: url, label: Link, widget: string}, {name: image, label: Foto, widget: image}]
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - { label: Tekst, name: text, widget: text }
+          - { label: Titel werkwijze, name: stepsTitle, widget: string }
+          - label: Stappen
+            name: steps
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Titel, name: title, widget: string }
+              - { label: Tekst, name: text, widget: text }
+          - { label: Titel over mij, name: aboutTitle, widget: string }
+          - { label: Tekst over mij, name: aboutText, widget: text }
+          - { label: Mijn foto, name: photo, widget: image }
+          - { label: Titel onderaan, name: ctaTitle, widget: string }
+          - { label: Tekst onderaan, name: ctaText, widget: text }
