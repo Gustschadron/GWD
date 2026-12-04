@@ -2,7 +2,7 @@ backend:
   name: github
   repo: Gustschadron/GWD
   branch: main
-  base_url: https://sveltia-cms-auth.gustscd.workers.dev  # moet het domein zijn waar /api/auth draait
+  base_url: https://gustwebdesign.be
   auth_endpoint: api/auth
 site_url: https://gustwebdesign.be
 locale: nl
