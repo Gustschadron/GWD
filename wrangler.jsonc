@@ -1,6 +1,12 @@
 {
   "name": "gwd",
-  "compatibility_date": "2026-10-01",
-  "assets": { "directory": "./dist" },
-  "vars": {}
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "build": { "command": "node build.js" },
+  "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "vars": {
+    "FROM_EMAIL": "Gust's Web Design <noreply@gustwebdesign.be>",
+    "DEFAULT_TO": "info@gustwebdesign.be",
+    "ALLOWED_USERS": "Gustschadron"
+  }
 }
