@@ -1,5 +1,12 @@
 {
   "title": "Portfolio",
   "intro": "Een selectie van websites die ik heb gebouwd. Klik op een project om het live te bekijken.",
-  "items": []
+  "items": [
+    {
+      "title": "Dr Allemon",
+      "description": "Website voor Dokter Allemon uit lennik",
+      "url": "https://orthopedielennik.com/",
+      "image": "/images/hero (1).png"
+    }
+  ]
 }
