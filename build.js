@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path');
 const rd = f => JSON.parse(fs.readFileSync(path.join('content', f), 'utf8'));
 const co = rd('company.json'), hm = rd('home.json'), pf = rd('portfolio.json'), ct = rd('contact.json');
 const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const img = p => /^\/images\/[\w.\-\/]+$/.test(p || '') ? p : '';
+const img = p => /^\/images\/[^"'<>\\?#]+$/.test(p || '') && !String(p).includes('..') ? encodeURI(p) : '';
 const link = u => /^https:\/\/[^\s"'<>]+$/.test(u || '') ? u : '';
 const mail = m => /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/.test(m || '') ? m : '';
 const paras = t => String(t || '').split(/\n{2,}/).filter(x => x.trim()).map(x => `<p>${e(x.trim())}</p>`).join('');
