@@ -3,6 +3,12 @@
   "intro": "Een selectie van websites die ik heb gebouwd. Klik op een project om het live te bekijken.",
   "items": [
     {
+      "title": "Orthopedie De Groote",
+      "description": "Website voor de orthopedie zaak De Groote",
+      "url": "https://orthopediedegroote.be/",
+      "image": "/images/Schermafbeelding 2026-12-15 092025.png"
+    },
+    {
       "title": "DJ Mars",
       "description": "Een website voor de nieuwe release van Mars te promoten en het in de spotlight te zetten",
       "url": "https://marsfans.org/",
